@@ -4,69 +4,203 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Privacy Policy — K files</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#f8f6fd; --card:#ffffff; --ink:#1d1730; --mute:#6b647f; --line:#e8e3f4; --pri:#6d28d9; }
-    * { box-sizing:border-box; }
-    body { margin:0; font:15px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); padding:36px 20px; }
-    .wrap { max-width:740px; margin:0 auto; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px; margin-bottom:16px; }
-    h1 { margin:0 0 6px; font-size:26px; }
-    h2 { margin:22px 0 8px; font-size:17px; color:var(--pri); }
-    p, li { color:var(--mute); margin:6px 0; }
-    b { color:var(--ink); }
-    a { color:var(--pri); text-decoration:none; }
-    .back { display:inline-block; margin-bottom:16px; font-weight:600; }
+    :root {
+      --bg: #f6f3fc;
+      --card: #ffffff;
+      --tone: #efe9fd;
+      --ink: #1b142d;
+      --mute: #675f7d;
+      --line: #e7e1f5;
+      --pri: #6d28d9;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --shadow: 0 20px 50px -24px rgba(76, 29, 149, 0.2);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0b18;
+        --card: #181226;
+        --tone: #261d3b;
+        --ink: #f3effd;
+        --mute: #a89fc0;
+        --line: #2e2545;
+        --pri: #a78bfa;
+        --ok-bg: #14532d;
+        --ok-fg: #bbf7d0;
+        --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(850px 400px at 85% -10%, rgba(139, 60, 240, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 28px 20px 60px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; letter-spacing: -0.3px; }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; }
+    .back { color: var(--pri); text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 8px 14px; background: var(--tone); border-radius: 999px; }
+
+    .header-card {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #9333ea 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 34px 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 24px 60px -24px rgba(76, 29, 149, 0.55);
+    }
+    .header-card h1 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.7px; margin-bottom: 6px; }
+    .header-card p { color: rgba(255,255,255,0.86); font-size: 14px; }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--pri);
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+    .card p { color: var(--mute); font-size: 14.5px; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul { padding-left: 20px; color: var(--mute); font-size: 14.5px; }
+    .card li { margin-bottom: 8px; }
+    .card li:last-child { margin-bottom: 0; }
+    b, strong { color: var(--ink); }
+    code {
+      background: var(--tone);
+      color: var(--pri);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    a { color: var(--pri); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 32px; padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--mute);
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="index.html">&larr; Back to K files</a>
+    <nav>
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="K files icon">
+        <span>K files</span>
+      </a>
+      <a class="back" href="index.html">&larr; Home</a>
+    </nav>
+
+    <div class="header-card">
+      <h1>Privacy Policy</h1>
+      <p>K files &middot; Effective Date: December 25, 2026</p>
+    </div>
+
+    <div class="highlights">
+      <div class="pill">&#10003; No ads or trackers</div>
+      <div class="pill">&#10003; No developer servers</div>
+      <div class="pill">&#10003; Encrypted on device</div>
+      <div class="pill">&#10003; Disconnect anytime</div>
+    </div>
 
     <div class="card">
-      <h1>Privacy Policy for K files</h1>
-      <p><b>Effective Date:</b> December 25, 2026</p>
-      <p>K files (package <code>com.litefiles.manager</code>) is designed to manage files directly on your device and in cloud storage accounts you explicitly connect. <b>We do not run our own backend servers, do not show ads, do not sell personal data, and do not collect analytics or tracking data.</b></p>
+      <h2>Overview</h2>
+      <p><strong>K files</strong> (Android package <code>com.litefiles.manager</code>) manages files directly on your device and in cloud storage accounts you explicitly choose to connect. <strong>We do not operate backend servers, do not display advertisements, do not sell personal data, and do not collect analytics or tracking data.</strong></p>
+    </div>
 
+    <div class="card">
       <h2>1. Data &amp; Permissions We Access</h2>
       <ul>
-        <li><b>Local Storage (All Files Access / Media Permissions):</b> Used solely on your device to browse, search, organize, zip/unzip, preview, copy, move, delete, and analyze files you manage inside the app.</li>
-        <li><b>Installed Apps List (<code>QUERY_ALL_PACKAGES</code>):</b> Used solely on your device for the App &amp; APK Manager (view, back up, or share APKs) and to detect compatible media players and storage providers.</li>
-        <li><b>Google Drive (OAuth 2.0):</b> When you voluntarily tap <i>Sign in with Google Drive</i>, the app requests Google Drive access (<code>https://www.googleapis.com/auth/drive</code>) using PKCE so you can browse, upload, download, transfer, rename, and delete files in your Drive, and view your Drive email and storage quota inside the app.</li>
-        <li><b>Dropbox &amp; WebDAV:</b> When you voluntarily connect Dropbox (via OAuth 2.0 + PKCE) or a WebDAV/NAS server, credentials and tokens are used solely to communicate directly between your device and that cloud provider.</li>
+        <li><b>Local Storage (All Files Access / Media Permissions):</b> Used solely on your device to browse, search, sort, copy, move, rename, zip/unzip, preview, analyze, and delete files inside K files.</li>
+        <li><b>Installed Apps List (<code>QUERY_ALL_PACKAGES</code>):</b> Used strictly on-device for the App &amp; APK Manager (view, back up, or share APKs) and to detect installed media players and storage providers.</li>
+        <li><b>Google Drive (OAuth 2.0 + PKCE):</b> When you explicitly tap <i>Sign in with Google Drive</i>, K files requests Google Drive access (<code>https://www.googleapis.com/auth/drive</code>) to browse, upload, download, transfer, rename, and delete your Drive files and display your Drive email and storage quota.</li>
+        <li><b>Dropbox &amp; WebDAV / NAS:</b> When you explicitly connect Dropbox (OAuth 2.0 + PKCE) or a WebDAV server, credentials and tokens are used solely for direct requests between your device and that cloud provider.</li>
       </ul>
+    </div>
 
-      <h2>2. How Data Is Stored &amp; Protected</h2>
+    <div class="card">
+      <h2>2. How Your Data Is Stored &amp; Protected</h2>
       <ul>
-        <li>All cloud OAuth tokens and server credentials are stored <b>only on your device</b>, encrypted with <b>Android Keystore AES-256-GCM</b>.</li>
-        <li>We do <b>not</b> transmit your files, tokens, email addresses, or activity history to the developer or any third-party analytics/ad network.</li>
-        <li>Network traffic occurs <b>only</b> directly between your device and the cloud service you explicitly connect (Google Drive, Dropbox, or your configured WebDAV server).</li>
+        <li>All cloud OAuth tokens and server credentials are stored <strong>exclusively on your device</strong>, encrypted with <strong>Android Keystore AES-256-GCM</strong>.</li>
+        <li>K files never sends your files, credentials, email addresses, or activity logs to the developer or any third-party analytics or ad network.</li>
+        <li>Network traffic happens <strong>only</strong> directly between your phone and the cloud services you connect.</li>
       </ul>
+    </div>
 
+    <div class="card">
       <h2>3. Google API Services User Data Policy</h2>
-      <p>LiteFiles&rsquo; use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+      <p>K files&rsquo; use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
       <ul>
-        <li>Google Drive data is used exclusively to provide user-requested file-management features inside LiteFiles.</li>
-        <li>Google Drive data is never used for advertising, profiling, or transferred to third parties.</li>
+        <li>Google Drive data is used exclusively to provide user-requested file-management features inside K files.</li>
+        <li>Google Drive data is never used for advertising, profiling, or transferred/sold to third parties.</li>
         <li>Google Drive data is never used to train generalized AI or machine learning models.</li>
       </ul>
-
-      <h2>4. User Controls, Deletion &amp; Revoking Access</h2>
-      <ul>
-        <li>Inside <b>Cloud &rarr; Accounts</b>, you can disconnect any cloud account at any time to delete its encrypted credentials from your device.</li>
-        <li>Inside <b>Cloud &rarr; Access (Storage Access Manager)</b>, you can restrict browse, download, upload, rename/move, delete (<i>Ask every time / Allowed / Blocked</i>), auto-sync, or pause all cloud operations globally.</li>
-        <li>You can revoke LiteFiles&rsquo; access to your Google account anytime at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, or Dropbox at <a href="https://www.dropbox.com/account/connected_apps">dropbox.com/account/connected_apps</a>.</li>
-        <li>Uninstalling the app removes all locally stored preferences, encrypted tokens, shortcuts, learned sort rules, and activity logs.</li>
-      </ul>
-
-      <h2>5. Children&rsquo;s Privacy</h2>
-      <p>LiteFiles does not knowingly collect personal information from children under 13.</p>
-
-      <h2>6. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy as features evolve. Updates will be posted on this page with an updated effective date.</p>
-
-      <h2>7. Contact</h2>
-      <p>If you have questions about this Privacy Policy or data handling, contact: <a href="mailto:KiranKailasan5@gmail.com">KiranKailasan5@gmail.com</a></p>
     </div>
+
+    <div class="card">
+      <h2>4. Your Controls &amp; Revoking Access</h2>
+      <ul>
+        <li>In <b>Cloud &rarr; Accounts</b>, disconnect any cloud account at any time to immediately erase its encrypted tokens from your device.</li>
+        <li>In <b>Cloud &rarr; Access (Storage Access Manager)</b>, control browse, download, upload, rename/move, delete (<i>Ask every time / Allowed / Blocked</i>), auto-sync, or pause all cloud operations globally.</li>
+        <li>Revoke Google access anytime at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, or Dropbox at <a href="https://www.dropbox.com/account/connected_apps">dropbox.com/account/connected_apps</a>.</li>
+        <li>Uninstalling K files deletes all locally stored preferences, encrypted tokens, shortcuts, learned sort rules, and activity logs.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. Children&rsquo;s Privacy &amp; Updates</h2>
+      <p>K files does not knowingly collect personal information from children under 13. Any updates to this Privacy Policy will be published on this page with an updated effective date.</p>
+    </div>
+
+    <div class="card">
+      <h2>6. Contact</h2>
+      <p>Questions about privacy or K files? Email <a href="mailto:KiranKailasan5@gmail.com">KiranKailasan5@gmail.com</a>.</p>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 K files</span>
+      <span><a href="index.html">&larr; Back to K files</a></span>
+    </footer>
   </div>
 </body>
 </html>
